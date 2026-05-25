@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoyageLines - Premium Bus Booking</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-bus-simple"></i>
+            <span>VoyageLines</span>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="nav-item active" onclick="switchView('home-view', this); return false;">Home</a>
+            <a href="#" class="nav-item" onclick="switchView('offers-view', this); return false;">Offers</a>
+            <a href="#" class="nav-item" onclick="switchView('manage-booking-view', this); return false;">Manage Booking</a>
+            <a href="#" class="btn-login nav-item" onclick="switchView('auth-view', this); return false;">Login / Sign Up</a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main id="app-container">
+        
+        <!-- Home / Search View -->
+        <section id="home-view" class="view-section active">
+            <div class="hero-section">
+                <!-- Using inline style for dynamic background if needed, else handled in CSS -->
+                <div class="hero-content">
+                    <h1 class="hero-title">Your Journey, Elevated.</h1>
+                    <p class="hero-subtitle">Experience premium bus travel across the country.</p>
+                </div>
+                
+                <div class="search-container glass-panel">
+                    <div class="search-inputs">
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-location-dot"></i> Leaving From</label>
+                            <input type="text" id="source" placeholder="City or Station" value="New York">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-location-crosshairs"></i> Going To</label>
+                            <input type="text" id="destination" placeholder="City or Station" value="Boston">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-regular fa-calendar"></i> Date of Journey</label>
+                            <input type="date" id="journey-date">
+                        </div>
+                        <button id="search-btn" class="btn-primary glow-effect">
+                            <i class="fa-solid fa-magnifying-glass"></i> Search Buses
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Landing Page Additions -->
+            <div class="landing-sections">
+                <!-- Features Section -->
+                <section class="features-section">
+                    <div class="container text-center">
+                        <h2 class="section-title">Why Choose VoyageLines?</h2>
+                        <div class="features-grid">
+                            <div class="feature-card">
+                                <i class="fa-solid fa-couch feature-icon"></i>
+                                <h3>Ultimate Comfort</h3>
+                                <p>Reclining seats, extra legroom, and premium A/C sleepers for long journeys.</p>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fa-solid fa-shield-halved feature-icon"></i>
+                                <h3>Safe & Secure</h3>
+                                <p>GPS tracking, CCTV, and verified operators to ensure your safety.</p>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fa-solid fa-tags feature-icon"></i>
+                                <h3>Best Prices</h3>
+                                <p>Exclusive deals and no hidden fees. Get the best value for your money.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Popular Routes Section -->
+                <section class="popular-routes-section">
+                    <div class="container">
+                        <h2 class="section-title text-center">Popular Destinations</h2>
+                        <div class="routes-grid">
+                            <div class="route-card glass-panel-dark">
+                                <h3>New York <i class="fa-solid fa-arrow-right" style="color: var(--secondary); margin: 0 10px;"></i> Boston</h3>
+                                <p>From $35 • 15 Buses Daily</p>
+                            </div>
+                            <div class="route-card glass-panel-dark">
+                                <h3>Los Angeles <i class="fa-solid fa-arrow-right" style="color: var(--secondary); margin: 0 10px;"></i> Las Vegas</h3>
+                                <p>From $40 • 10 Buses Daily</p>
+                            </div>
+                            <div class="route-card glass-panel-dark">
+                                <h3>Chicago <i class="fa-solid fa-arrow-right" style="color: var(--secondary); margin: 0 10px;"></i> Detroit</h3>
+                                <p>From $30 • 12 Buses Daily</p>
+                            </div>
+                            <div class="route-card glass-panel-dark">
+                                <h3>Miami <i class="fa-solid fa-arrow-right" style="color: var(--secondary); margin: 0 10px;"></i> Orlando</h3>
+                                <p>From $25 • 20 Buses Daily</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Footer -->
+                <footer class="main-footer glass-panel-dark" style="border-radius: 0; border-left: none; border-right: none; border-bottom: none;">
+                    <div class="container footer-content">
+                        <div class="footer-brand">
+                            <div class="logo">
+                                <i class="fa-solid fa-bus-simple"></i>
+                                <span>VoyageLines</span>
+                            </div>
+                            <p style="margin-top: 15px; color: var(--text-muted);">Your premium choice for intercity bus travel. Safe, comfortable, and affordable.</p>
+                        </div>
+                        <div class="footer-links">
+                            <h4>Quick Links</h4>
+                            <a href="#">About Us</a>
+                            <a href="#">Contact</a>
+                            <a href="#">Careers</a>
+                        </div>
+                        <div class="footer-links">
+                            <h4>Legal</h4>
+                            <a href="#">Terms & Conditions</a>
+                            <a href="#">Privacy Policy</a>
+                            <a href="#">Refund Policy</a>
+                        </div>
+                        <div class="footer-social">
+                            <h4>Follow Us</h4>
+                            <div class="social-icons">
+                                <i class="fa-brands fa-facebook"></i>
+                                <i class="fa-brands fa-twitter"></i>
+                                <i class="fa-brands fa-instagram"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer-bottom">
+                        <p>&copy; 2026 VoyageLines. All rights reserved.</p>
+                    </div>
+                </footer>
+            </div>
+
+        </section>
+
+        <!-- Search Results View -->
+        <section id="results-view" class="view-section">
+            <div class="container">
+                <div class="results-header">
+                    <button class="btn-back" onclick="goBack('home-view')"><i class="fa-solid fa-arrow-left"></i> Modify Search</button>
+                    <div class="route-info">
+                        <h2 id="display-route">New York to Boston</h2>
+                        <p id="display-date">24 May 2026</p>
+                    </div>
+                    <div class="filter-toggle">
+                        <button class="btn-secondary"><i class="fa-solid fa-filter"></i> Filters</button>
+                    </div>
+                </div>
+
+                <div class="results-layout">
+                    <aside class="filters-sidebar glass-panel-dark">
+                        <h3>Filters</h3>
+                        <div class="filter-group">
+                            <h4>Bus Type</h4>
+                            <label><input type="checkbox" checked> A/C Sleeper</label>
+                            <label><input type="checkbox" checked> A/C Seater</label>
+                            <label><input type="checkbox"> Non A/C</label>
+                        </div>
+                        <div class="filter-group">
+                            <h4>Departure Time</h4>
+                            <label><input type="checkbox"> Morning</label>
+                            <label><input type="checkbox"> Afternoon</label>
+                            <label><input type="checkbox"> Evening</label>
+                        </div>
+                    </aside>
+                    
+                    <div class="bus-list" id="bus-list-container">
+                        <!-- Bus Cards will be generated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seat Selection View -->
+        <section id="seat-view" class="view-section">
+            <div class="container">
+                <div class="results-header">
+                    <button class="btn-back" onclick="goBack('results-view')"><i class="fa-solid fa-arrow-left"></i> Back to Buses</button>
+                    <div class="route-info">
+                        <h2>Select Your Seats</h2>
+                        <p id="selected-bus-name">Swift Premium - A/C Sleeper</p>
+                    </div>
+                    <div class="stepper">
+                        <div class="step completed">1</div>
+                        <div class="step-line completed"></div>
+                        <div class="step active">2</div>
+                        <div class="step-line"></div>
+                        <div class="step">3</div>
+                    </div>
+                </div>
+
+                <div class="seat-selection-layout">
+                    <div class="bus-layout-container glass-panel-dark">
+                        <div class="bus-steering">
+                            <i class="fa-solid fa-dharmachakra"></i>
+                        </div>
+                        <div class="seat-grid" id="seat-grid">
+                            <!-- Seats will be generated by JS -->
+                        </div>
+                        <div class="seat-legend">
+                            <div class="legend-item"><div class="seat-icon available"></div> Available</div>
+                            <div class="legend-item"><div class="seat-icon selected"></div> Selected</div>
+                            <div class="legend-item"><div class="seat-icon booked"></div> Booked</div>
+                        </div>
+                    </div>
+
+                    <div class="booking-summary glass-panel">
+                        <h3>Booking Summary</h3>
+                        <div class="summary-details">
+                            <div class="summary-row">
+                                <span>Seats Selected:</span>
+                                <span id="summary-seats">None</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Base Fare:</span>
+                                <span id="summary-fare">$0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Taxes & Fees:</span>
+                                <span id="summary-taxes">$0.00</span>
+                            </div>
+                            <hr>
+                            <div class="summary-row total">
+                                <span>Total Amount:</span>
+                                <span id="summary-total" class="highlight">$0.00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="passenger-details">
+                            <h4>Contact Details</h4>
+                            <input type="email" placeholder="Email Address" class="input-field" id="passenger-email">
+                            <input type="tel" placeholder="Phone Number" class="input-field" id="passenger-phone">
+                        </div>
+
+                        <button id="proceed-payment-btn" class="btn-primary full-width glow-effect" disabled>Proceed to Payment</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Payment View -->
+        <section id="payment-view" class="view-section">
+            <div class="container">
+                <div class="results-header">
+                    <button class="btn-back" onclick="goBack('seat-view')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                    <div class="route-info">
+                        <h2>Secure Payment</h2>
+                    </div>
+                </div>
+
+                <div class="payment-layout">
+                    <div class="payment-methods glass-panel-dark">
+                        <h3>Payment Method</h3>
+                        <div class="method-options">
+                            <label class="method-card active">
+                                <input type="radio" name="payment" checked>
+                                <i class="fa-regular fa-credit-card"></i>
+                                <span>Credit / Debit Card</span>
+                            </label>
+                            <label class="method-card">
+                                <input type="radio" name="payment">
+                                <i class="fa-brands fa-paypal"></i>
+                                <span>PayPal</span>
+                            </label>
+                            <label class="method-card">
+                                <input type="radio" name="payment">
+                                <i class="fa-solid fa-building-columns"></i>
+                                <span>Net Banking</span>
+                            </label>
+                        </div>
+
+                        <div class="card-details-form">
+                            <div class="input-wrapper">
+                                <label>Cardholder Name</label>
+                                <input type="text" placeholder="John Doe" class="input-field" id="card-name">
+                            </div>
+                            <div class="input-wrapper">
+                                <label>Card Number</label>
+                                <input type="text" placeholder="0000 0000 0000 0000" class="input-field" id="card-number" maxlength="19">
+                                <i class="fa-brands fa-cc-visa card-icon"></i>
+                            </div>
+                            <div class="card-row">
+                                <div class="input-wrapper">
+                                    <label>Expiry Date</label>
+                                    <input type="text" placeholder="MM/YY" class="input-field" id="card-expiry" maxlength="5">
+                                </div>
+                                <div class="input-wrapper">
+                                    <label>CVV</label>
+                                    <input type="password" placeholder="123" class="input-field" id="card-cvv" maxlength="4">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="payment-summary glass-panel">
+                        <h3>Amount to Pay</h3>
+                        <div class="pay-amount" id="final-pay-amount">$0.00</div>
+                        <div class="secure-badge">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>256-bit SSL Encrypted Secure Transaction</span>
+                        </div>
+                        <button id="pay-now-btn" class="btn-primary full-width glow-effect">Pay Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success View -->
+        <section id="success-view" class="view-section">
+            <div class="success-container glass-panel">
+                <div class="success-icon-wrapper">
+                    <div class="success-icon">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                </div>
+                <h2>Booking Confirmed!</h2>
+                <p>Your journey is set. An email with ticket details has been sent.</p>
+                
+                <div class="ticket-preview">
+                    <div class="ticket-header">
+                        <span>VoyageLines Ticket</span>
+                        <span id="ticket-id">#BSW-9824X</span>
+                    </div>
+                    <div class="ticket-body">
+                        <div class="ticket-route">
+                            <div class="city" id="ticket-source">New York</div>
+                            <i class="fa-solid fa-arrow-right-long"></i>
+                            <div class="city" id="ticket-dest">Boston</div>
+                        </div>
+                        <div class="ticket-info">
+                            <div>
+                                <small>Date</small>
+                                <strong id="ticket-date">24 May 2026</strong>
+                            </div>
+                            <div>
+                                <small>Seats</small>
+                                <strong id="ticket-seats">1A, 1B</strong>
+                            </div>
+                            <div>
+                                <small>Bus</small>
+                                <strong id="ticket-bus">Swift Premium</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn-primary" onclick="window.location.reload()">Book Another Ticket</button>
+                <button class="btn-secondary" onclick="window.print()">Download Ticket</button>
+            </div>
+        </section>
+
+        <!-- Offers View -->
+        <section id="offers-view" class="view-section">
+            <div class="container">
+                <div class="results-header">
+                    <div class="route-info">
+                        <h2>Exclusive Offers & Promos</h2>
+                        <p>Save more on your premium journeys</p>
+                    </div>
+                </div>
+                <div class="offers-grid">
+                    <div class="offer-card glass-panel">
+                        <div class="offer-discount">20% OFF</div>
+                        <div class="offer-details">
+                            <h3>Summer Getaway</h3>
+                            <p>Get 20% off on all AC Sleeper buses. Valid till June 30.</p>
+                            <div class="promo-code">SUMMER20</div>
+                        </div>
+                    </div>
+                    <div class="offer-card glass-panel">
+                        <div class="offer-discount">$10 OFF</div>
+                        <div class="offer-details">
+                            <h3>First Ride Bonus</h3>
+                            <p>Flat $10 off on your first booking with VoyageLines.</p>
+                            <div class="promo-code">FIRSTSWIFT</div>
+                        </div>
+                    </div>
+                    <div class="offer-card glass-panel">
+                        <div class="offer-discount">15% OFF</div>
+                        <div class="offer-details">
+                            <h3>Weekend Special</h3>
+                            <p>Book for weekend travels and get 15% discount.</p>
+                            <div class="promo-code">WKND15</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Manage Booking View -->
+        <section id="manage-booking-view" class="view-section">
+            <div class="container">
+                <div class="results-header">
+                    <div class="route-info">
+                        <h2>Manage Your Booking</h2>
+                        <p>View, print, or cancel your upcoming trips</p>
+                    </div>
+                </div>
+                <div class="manage-booking-layout">
+                    <div class="search-booking-form glass-panel">
+                        <h3>Retrieve Ticket</h3>
+                        <div class="input-wrapper">
+                            <label>Ticket Number / PNR</label>
+                            <input type="text" id="search-pnr" class="input-field" placeholder="e.g. BSW-12345">
+                        </div>
+                        <div class="input-wrapper">
+                            <label>Email Address</label>
+                            <input type="email" id="search-email" class="input-field" placeholder="Email used for booking">
+                        </div>
+                        <button class="btn-primary full-width glow-effect" onclick="retrieveBooking()">Retrieve Booking</button>
+                    </div>
+                    <div class="booking-details-display glass-panel-dark hidden" id="retrieved-ticket-details">
+                        <!-- Content injected via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Auth View -->
+        <section id="auth-view" class="view-section">
+            <div class="auth-container glass-panel">
+                <div class="auth-toggle">
+                    <button class="auth-tab active" onclick="toggleAuth('login')">Login</button>
+                    <button class="auth-tab" onclick="toggleAuth('signup')">Sign Up</button>
+                </div>
+                
+                <div id="login-form" class="auth-form-container active">
+                    <h2>Welcome Back</h2>
+                    <p>Login to access your saved trips and offers</p>
+                    <div class="input-wrapper">
+                        <label>Email</label>
+                        <input type="email" class="input-field" placeholder="Enter your email">
+                    </div>
+                    <div class="input-wrapper">
+                        <label>Password</label>
+                        <input type="password" class="input-field" placeholder="Enter your password">
+                    </div>
+                    <div class="auth-options">
+                        <label><input type="checkbox"> Remember me</label>
+                        <a href="#">Forgot Password?</a>
+                    </div>
+                    <button class="btn-primary full-width glow-effect" onclick="simulateAuth('login')">Login to Account</button>
+                    <div class="social-login">
+                        <p>Or login with</p>
+                        <div class="social-btns">
+                            <button class="btn-secondary"><i class="fa-brands fa-google"></i> Google</button>
+                            <button class="btn-secondary"><i class="fa-brands fa-apple"></i> Apple</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="signup-form" class="auth-form-container">
+                    <h2>Create an Account</h2>
+                    <p>Join VoyageLines for faster bookings</p>
+                    <div class="input-wrapper">
+                        <label>Full Name</label>
+                        <input type="text" class="input-field" placeholder="John Doe">
+                    </div>
+                    <div class="input-wrapper">
+                        <label>Email</label>
+                        <input type="email" class="input-field" placeholder="Enter your email">
+                    </div>
+                    <div class="input-wrapper">
+                        <label>Password</label>
+                        <input type="password" class="input-field" placeholder="Create a password">
+                    </div>
+                    <button class="btn-primary full-width glow-effect" onclick="simulateAuth('signup')">Create Account</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile / My Account View -->
+        <section id="profile-view" class="view-section">
+            <div class="container">
+                <div class="results-header">
+                    <div class="route-info">
+                        <h2>My Account</h2>
+                        <p>Manage your profile and journeys</p>
+                    </div>
+                    <button class="btn-secondary" onclick="logout()"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+                </div>
+                
+                <div class="profile-layout">
+                    <!-- User Details -->
+                    <aside class="profile-sidebar glass-panel-dark">
+                        <div class="user-avatar">
+                            <i class="fa-solid fa-circle-user"></i>
+                        </div>
+                        <h3 id="profile-name">John Doe</h3>
+                        <p id="profile-email" class="text-muted">user@example.com</p>
+                        
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <span class="stat-num">4</span>
+                                <span class="stat-label">Bookings</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-num">1.2k</span>
+                                <span class="stat-label">Miles</span>
+                            </div>
+                        </div>
+                    </aside>
+                    
+                    <!-- Journeys -->
+                    <div class="profile-content">
+                        <h3>Upcoming Journeys</h3>
+                        <div class="bus-card" style="margin-top: 15px;">
+                            <div class="bus-operator">
+                                <h3>Swift Premium</h3>
+                                <span class="bus-type">A/C Sleeper</span>
+                                <div style="margin-top: 10px; color: var(--success); font-weight: bold;">Confirmed • BSW-9824X</div>
+                            </div>
+                            <div class="bus-timing">
+                                <div class="time-block">
+                                    <div class="time">08:00 AM</div>
+                                    <div class="place">New York</div>
+                                </div>
+                                <div class="duration">24 May 2026</div>
+                                <div class="time-block">
+                                    <div class="time">02:00 PM</div>
+                                    <div class="place">Boston</div>
+                                </div>
+                            </div>
+                            <div class="bus-action">
+                                <button class="btn-secondary">View Ticket</button>
+                            </div>
+                        </div>
+                        
+                        <h3 style="margin-top: 40px;">Past Journeys</h3>
+                        <div class="bus-card" style="margin-top: 15px; opacity: 0.7;">
+                            <div class="bus-operator">
+                                <h3>Nova Express</h3>
+                                <span class="bus-type">A/C Seater</span>
+                                <div style="margin-top: 10px; color: var(--text-muted);">Completed • 12 Jan 2026</div>
+                            </div>
+                            <div class="bus-timing">
+                                <div class="time-block">
+                                    <div class="time">09:30 AM</div>
+                                    <div class="place">Boston</div>
+                                </div>
+                                <div class="duration">12 Jan 2026</div>
+                                <div class="time-block">
+                                    <div class="time">04:00 PM</div>
+                                    <div class="place">New York</div>
+                                </div>
+                            </div>
+                            <div class="bus-action">
+                                <button class="btn-secondary">Book Again</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
